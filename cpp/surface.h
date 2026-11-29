@@ -29,7 +29,7 @@ public:
     long long sq_roughness() const;
         // outputs w^2, as we defined 
 
-    void transfer(const long long bath_temperature, const int i, const int j);
+    void transfer(const double bath_temperature, const int i, const int j);
         // Performs a random transfer of a block to one of the four neighbours (1/4 for each neighbour
         //       and metropolis rule for giving or not giving min(1, e^{\Delta E^* / T^*}) ). 
         //      (it uses the probability given by the bath_temperature canonical eq.)
