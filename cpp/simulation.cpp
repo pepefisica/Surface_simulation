@@ -36,7 +36,7 @@ int main(){
 
         }
     
-        SYSTEM1.export_data();
+        if (step % 50 == 0) {SYSTEM1.export_data();}
     }   
 
 

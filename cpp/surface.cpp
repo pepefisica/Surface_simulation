@@ -119,31 +119,28 @@ void Surface::transfer(const double bath_temperature, const int i, const int j) 
 }
 
 
-
-
 void Surface::export_data(){
 
-    std::fstream thermo_history("../simulation_output/THERMO_HISTORY.txt", std::ios::app), // To append info.
-            thermo_record("../simulation_output/thermo_record.txt", std::ios::app), 
-            trajectory_record("../simulation_output/trajectory_record.xyz", std::ios::app);
+    std::fstream thermo_history("../simulation_output/THERMO_HISTORY.txt", std::ios::app),
+    thermo_record("../simulation_output/thermo_record.txt", std::ios::app),
+    trajectory_record("../simulation_output/trajectory_record.xyz", std::ios::app);
 
-    // I have to finish this!!
+    thermo_record << energy_of_microstate() << "\n";
 
-    thermo_history << energy_of_microstate() << "\n";
-    
+    // TITLE AND THIS STUFF FOR XYZ FORMATING!
+    trajectory_record << grid.size() * grid.size() << "\n";
+    trajectory_record << "Surface snapshot\n";
+
     for (int i = 0; i < grid.size(); i++){
 
         for (int j = 0; j < grid.size(); j++){
 
-            //trajectory_record << grid[i][j] << " ";
+            // Each point represents the top of a column
+            trajectory_record << "C " << i << " " << j << " " << grid[i][j] << "\n";
 
         }
 
-        //trajectory_record << "\n";
-
     }
-
-    //trajectory_record << "\n\n";
 
 }
 
