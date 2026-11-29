@@ -3,12 +3,13 @@
 #include <vector>
 #include <utility>
 #include <fstream>
-
+#include <random>
+#include <cstdint>
 
 class Surface{
 public:
 
-    Surface(const int L, const int H_0); 
+    Surface(const int L, const int H_0, std::uint64_t seed); 
         // This method creates a grid L x L with L = H_0. 
         // Remember: the total amount of material will be conserved. 
 
@@ -29,7 +30,8 @@ public:
         // outputs w^2, as we defined 
 
     void transfer(const long long bath_temperature, const int i, const int j);
-        // Performs a random transfer of a block to one of the four neighbours
+        // Performs a random transfer of a block to one of the four neighbours (1/4 for each neighbour
+        //       and metropolis rule for giving or not giving min(1, e^{\Delta E^* / T^*}) ). 
         //      (it uses the probability given by the bath_temperature canonical eq.)
 
     void export_data();
@@ -39,6 +41,9 @@ public:
 private:
 
     std::vector<std::vector<int>> grid;
+
+    std::mt19937_64 rng_;
+        // Our random number motor generator.
 
     std::pair<int, int> get_indexes(int i, int j) const;
         // This will be used for manage periodic boundary conditions
