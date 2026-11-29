@@ -2,16 +2,15 @@
 
 constexpr double k_B = 8.617333262e-5; // eV / K
 double T_kelvin = 300.0;
-double J_eV = 0.00003; 
-
+double J_eV = 0.03;  // <------------------------------ HERE IM CHANGING THE VALUE OF EPSILON IN MY FORMULA, TO MAKE IT EASIER TO TRANSFER BLOCKS.
 double T_star = (k_B * T_kelvin) / J_eV; 
 
 
 
 int main(){
 
-    int N = 5;
-    int steps = 2000;
+    int N = 50;
+    int steps = 5000;
 
     std::ofstream thermo_history("../simulation_output/THERMO_HISTORY.txt"), // To clean
         thermo_record("../simulation_output/thermo_record.txt"), 
@@ -21,7 +20,8 @@ int main(){
     thermo_record.close();
     trajectory_record.close();
 
-    Surface SYSTEM1(N, 30, 1);
+    Surface SYSTEM1(N, 30, 222);
+
 
     for (int step = 0; step < steps; step++){
 

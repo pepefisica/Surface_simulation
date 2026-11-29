@@ -4,7 +4,7 @@
 #include <algorithm>
 
 
-Surface::Surface(const int L, const int H_0, std::uint64_t seed): grid(L, std::vector<int>(L, H_0)), rng_(seed)
+Surface::Surface(const int L, const int H_0, std::uint64_t seed): grid(L, std::vector<int>(L, H_0)), rng_(seed), current_microstate_energy(0)
 {}
 
 
@@ -18,28 +18,41 @@ int Surface::height_at(const int i, const int j) const {
 
 
 
-
 long long Surface::energy_of_microstate() const {
 
+    return current_microstate_energy;
+
+}
+
+
+
+long long Surface::energy_around_two_blocks(const int i1, const int j1, const int i2, const int j2) const {
+
     long long answ(0);
-    std::pair<int, int> ind;
 
+    auto [lower_i1, lower_j1] = get_indexes(i1 - 1, j1 - 1);
+    auto [greater_i1, greater_j1] = get_indexes(i1 + 1, j1 + 1);
 
-    for (int i = 0; i < grid.size(); i++){
+    auto [lower_i2, lower_j2] = get_indexes(i2 - 1, j2 - 1);
+    auto [greater_i2, greater_j2] = get_indexes(i2 + 1, j2 + 1);
 
-        for (int j = 0; j < grid.size(); j++){
-            ind = get_indexes(i + 1, j + 1);
-            answ += 1LL * (
-                std::abs(grid[ind.first][j] - grid[i][j]) + 
-                std::abs(grid[i][ind.second] - grid[i][j])
-                );
-        }
+    answ += 1LL * (
+        std::abs(grid[lower_i1][j1] - grid[i1][j1]) + 
+        std::abs(grid[i1][lower_j1] - grid[i1][j1]) +
+        std::abs(grid[i1][j1] - grid[greater_i1][j1]) + 
+        std::abs(grid[i1][j1] - grid[i1][greater_j1]) +
+        std::abs(grid[lower_i2][j2] - grid[i2][j2]) + 
+        std::abs(grid[i2][lower_j2] - grid[i2][j2]) +
+        std::abs(grid[i2][j2] - grid[greater_i2][j2]) + 
+        std::abs(grid[i2][j2] - grid[i2][greater_j2]) -
+        std::abs(grid[i1][j1] - grid[i2][j2])
+        );
 
-    }
 
     return answ;
 
 }
+
 
 
 long long Surface::mean_energy() const {
@@ -81,36 +94,23 @@ void Surface::transfer(const double bath_temperature, const int i, const int j) 
 
     std::pair<int , int> indexes = get_indexes(i + a, j + b); // Here we have the target
 
-
-    // secondly, we must check if we transfer or not to this square. WE APPLY HERE METROPOLIS
-
-    long long E_a, E_b, delta_E; // E_a is the energy of the original microstate, E_b the energy if the transference is performed.
-
     if (grid[i][j] <= 0) {
     return;
     }
 
-    E_a = energy_of_microstate();
+    // secondly, we must check if we transfer or not to this square. WE APPLY HERE METROPOLIS
 
-    grid[i][j]--;
-    grid[indexes.first][indexes.second]++;
-
-    E_b = energy_of_microstate();
-
-    delta_E = E_b - E_a;
-
-    // Now we have to see if the randomness aprooves this change regarding T and delta_E. In case it doesn't, we have to un-do the 
-    //      movement!!!
+    long long delta_E = move_block_from_to(i, j, indexes.first, indexes.second);
 
     std::bernoulli_distribution yes_or_no(std::min(std::exp(-delta_E/bath_temperature), 1.0));
 
     int yes(yes_or_no(rng_));
 
+    if (yes){
 
-    if (!yes){
-
-        grid[indexes.first][indexes.second]--;
-        grid[i][j]++;
+        current_microstate_energy += delta_E;
+        grid[indexes.first][indexes.second]++;
+        grid[i][j]--;
 
     }
 
@@ -157,4 +157,24 @@ std::pair<int, int> Surface::get_indexes(int i, int j) const {
     b = ((j % L) + L) % L;
 
     return {a , b};
+}
+
+
+
+long long Surface::move_block_from_to(int a, int b, int c, int d){
+    // I assume that a,b and c,d are already inside boundaries so everything is perfect
+
+    double local_E_before = energy_around_two_blocks(a, b, c, d);
+    
+    grid[a][b]--;
+    grid[c][d]++;
+
+
+    double local_E_after = energy_around_two_blocks(a, b, c, d);
+
+    grid[a][b]++;
+    grid[c][d]--;
+
+    return 1LL * (local_E_after - local_E_before);
+
 }

@@ -17,11 +17,11 @@ public:
         // You get hij from grid
 
     long long energy_of_microstate() const;
-        // Outputs the energy of an exact microstate
+        // Outputs the energy of an exact microstate -> O(1)
 
     long long mean_energy() const;
         // outputs the mean energy of the system (using an average over energy_of_microstate)
-        // The unit will be normalized to epsilon.
+        // The unit will be normalized to epsilon. 
 
     long long sigmasq_energy() const;
         // outputs \sigma^{2} = <E^2> - <E>^2 of the system
@@ -32,10 +32,10 @@ public:
     void transfer(const double bath_temperature, const int i, const int j);
         // Performs a random transfer of a block to one of the four neighbours (1/4 for each neighbour
         //       and metropolis rule for giving or not giving min(1, e^{\Delta E^* / T^*}) ). 
-        //      (it uses the probability given by the bath_temperature canonical eq.)
+        //      (it uses the probability given by the bath_temperature canonical eq.) -> O(1)
 
     void export_data();
-        // outputs everything 
+        // outputs everything -> O(L^2)
 
 
 private:
@@ -49,6 +49,14 @@ private:
         // This will be used for manage periodic boundary conditions
         //      in height_at, mean_energy, sigmasq_energy, sq_roughness 
         //      and transfer. 
+
+    long long current_microstate_energy;
+
+    long long move_block_from_to(int a, int b, int c, int d);
+        // Moves the block and updates current_microstate_energy
+
+    long long energy_around_two_blocks(const int i1, const int j1, const int i2, const int j2) const ;
+        // Outputs the energy accumulated around a specific group of two blocks (i1, j1) and (i2,j2)
 
 };
 
