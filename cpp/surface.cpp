@@ -124,8 +124,7 @@ void Surface::transfer(const double bath_temperature, int i, int j) {
 
 void Surface::export_data(){
 
-    std::fstream thermo_history("../simulation_output/THERMO_HISTORY.txt", std::ios::app),
-    thermo_record("../simulation_output/thermo_record.txt", std::ios::app),
+    std::fstream thermo_record("../simulation_output/thermo_record.txt", std::ios::app),
     trajectory_record("../simulation_output/trajectory_record.xyz", std::ios::app);
 
     thermo_record << energy_of_microstate() << "\n";
