@@ -81,7 +81,7 @@ long long Surface::sq_roughness() const {
 
 
 
-void Surface::transfer(const double bath_temperature, const int i, const int j) {
+void Surface::transfer(const double bath_temperature, int i, int j) {
 
     // first we choose one of the adyacent squares
 
@@ -94,9 +94,22 @@ void Surface::transfer(const double bath_temperature, const int i, const int j) 
 
     std::pair<int , int> indexes = get_indexes(i + a, j + b); // Here we have the target
 
-    if (grid[i][j] <= 0) {
-    return;
+
+    std::uniform_int_distribution<int> sense(0,1); // We must leave the system to choose the direction to have symetric chance of canceling a movement in case height = 0.
+        // (so we flip a coin and choose the sense, according to de direction. this is, swapping between donor and receiver)
+
+    int s = sense(rng_);
+    if (s == 0){
+
+        std::swap(indexes.first, i);
+        std::swap(indexes.second, j);
+
     }
+
+    if (grid[i][j] <= 0) {
+        return;
+    }
+ 
 
     // secondly, we must check if we transfer or not to this square. WE APPLY HERE METROPOLIS
 

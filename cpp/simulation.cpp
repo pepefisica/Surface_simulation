@@ -1,10 +1,13 @@
 #include "surface.h"
 
+
+// #include <iostream>
+
 constexpr double k_B = 8.617333262e-5; // eV / K
 double T_kelvin = 300.0;
-double J_eV = 0.03;  // <------------------------------ HERE IM CHANGING THE VALUE OF EPSILON IN MY FORMULA, TO MAKE IT EASIER TO TRANSFER BLOCKS.
+double J_eV = 0.01;  // <------------------------------ HERE IM CHANGING THE VALUE OF EPSILON IN MY FORMULA, TO MAKE IT EASIER TO TRANSFER BLOCKS.
 double T_star = (k_B * T_kelvin) / J_eV; 
-
+int snapshot_interval = 50;
 
 
 int main(){
@@ -36,7 +39,7 @@ int main(){
 
         }
     
-        if (step % 50 == 0) {SYSTEM1.export_data();}
+        if (step % snapshot_interval == 0) {SYSTEM1.export_data();}
     }   
 
 
