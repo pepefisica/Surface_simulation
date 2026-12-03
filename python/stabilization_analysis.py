@@ -3,7 +3,7 @@ import numpy as np
 
 import preset_MATPLOTLIB
 
-offset = 11  # Pick any index (0 to 5) to set which color starts first
+offset = 11 
 
 
 energy = np.loadtxt("thermo_record.txt", ndmin=1)
@@ -15,7 +15,7 @@ ax.set_facecolor("#FAF9F6")  # Soft off-white plot background
 ax.set_prop_cycle(color=preset_MATPLOTLIB.COLORS[offset:] + preset_MATPLOTLIB.COLORS[:offset])
 ax.plot(
     steps*50,
-    energy/len(energy),
+    energy/2500,
     linewidth=2,
     label="Microstate energy $E(step)$",
 )

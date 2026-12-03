@@ -19,15 +19,8 @@ public:
     long long energy_of_microstate() const;
         // Outputs the energy of an exact microstate -> O(1)
 
-    long long mean_energy() const;
-        // outputs the mean energy of the system (using an average over energy_of_microstate)
-        // The unit will be normalized to epsilon. 
-
-    long long sigmasq_energy() const;
-        // outputs \sigma^{2} = <E^2> - <E>^2 of the system
-
-    long long sq_roughness() const;
-        // outputs w^2, as we defined 
+    double sq_roughness_of_microstate() const;
+        // outputs MICROSTATE's roughness
 
     void transfer(const double bath_temperature, int i, int j); // RIGHT NOW IT IS NOT FORMALLY BEHAVING AS BOLTZMAN LAW SAYS WHEN A CERTAIN COLUMN REACHES 0. THIS IS WHY I HAVE TO ADD SOME THINGS... I DIDN'T NOTICE BEFORE. BASICALLY IT CONSISTS IN SWITCHING DONOR AND RECIEVER BY THROWING A COIN (50%), THEN WE ADD THE SIMETRY THAT WE NEED.
         // Performs a random transfer of a block to one of the four neighbours (1/4 for each neighbour
@@ -45,12 +38,15 @@ private:
     std::mt19937_64 rng_;
         // Our random number motor generator.
 
+    long long current_microstate_energy;   
+        
+    double current_microstate_sq_roughness;
+
     std::pair<int, int> get_indexes(int i, int j) const;
         // This will be used for manage periodic boundary conditions
         //      in height_at, mean_energy, sigmasq_energy, sq_roughness 
         //      and transfer. 
 
-    long long current_microstate_energy;
 
     long long move_block_from_to(int a, int b, int c, int d);
         // Moves the block and updates current_microstate_energy

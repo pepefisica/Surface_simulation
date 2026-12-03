@@ -4,7 +4,7 @@
 #include <algorithm>
 
 
-Surface::Surface(const int L, const int H_0, std::uint64_t seed): grid(L, std::vector<int>(L, H_0)), rng_(seed), current_microstate_energy(0)
+Surface::Surface(const int L, const int H_0, std::uint64_t seed): grid(L, std::vector<int>(L, H_0)), rng_(seed), current_microstate_energy(0), current_microstate_sq_roughness(0)
 {}
 
 
@@ -55,26 +55,10 @@ long long Surface::energy_around_two_blocks(const int i1, const int j1, const in
 
 
 
-long long Surface::mean_energy() const {
 
-    return 0;
+double Surface::sq_roughness_of_microstate() const {
 
-}
-
-
-
-long long Surface::sigmasq_energy() const {
-
-    return 0;
-
-}
-
-
-
-
-long long Surface::sq_roughness() const {
-
-    return 0;
+    return current_microstate_sq_roughness;
 
 }
 
@@ -124,6 +108,12 @@ void Surface::transfer(const double bath_temperature, int i, int j) {
         current_microstate_energy += delta_E;
         grid[indexes.first][indexes.second]++;
         grid[i][j]--;
+
+
+        // But wait, we still have to change the sq_roughness. We use this formula: delta w^2 = (2/L^2) * hreceiver - hdonator - 1. 
+        //      we can deduce this inmediately from the difference knowing that the first one decreases on height 1 and the latter the opposite. 
+
+        current_microstate_sq_roughness +=  (2.0/(grid.size()*grid.size())) * ( height_at(indexes.first, indexes.second) - height_at(i, j) - 1);
 
     }
 
