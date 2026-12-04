@@ -2,7 +2,7 @@
 
 #include <cmath>
 #include <algorithm>
-
+#include <iostream>
 
 Surface::Surface(const int L, const int H_0, std::uint64_t seed): grid(L, std::vector<int>(L, H_0)), rng_(seed), current_microstate_energy(0), current_microstate_sq_roughness(0)
 {}
@@ -124,8 +124,22 @@ void Surface::transfer(const double bath_temperature, int i, int j) {
 
 void Surface::export_data(){
 
-    std::fstream thermo_record("../simulation_output/thermo_record.txt", std::ios::app),
-    trajectory_record("../simulation_output/trajectory_record.xyz", std::ios::app);
+    std::fstream thermo_record("simulation_output/thermo_record.txt", std::ios::app),
+    trajectory_record("simulation_output/trajectory_record.xyz", std::ios::app);
+
+    if (!thermo_record.is_open()){
+
+        std::cout << "Error, couldn't open\n";
+        exit(1);
+
+    } 
+
+    if (!trajectory_record.is_open()){
+
+        std::cout << "Error, couldn't open\n";
+        exit(1);
+
+    }
 
     thermo_record << energy_of_microstate() << "\n";
 

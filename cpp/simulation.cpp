@@ -23,6 +23,27 @@ int main(){
         trajectory_record("simulation_output/trajectory_record.xyz"),
         thermo_history("simulation_output/THERMO_HISTORY.txt", std::ios::app);
 
+    if (!thermo_record.is_open()){
+
+        std::cout << "Error, couldn't open\n";
+        exit(1);
+
+    } 
+
+    if (!trajectory_record.is_open()){
+
+        std::cout << "Error, couldn't open\n";
+        exit(1);
+
+    }
+
+    if (!thermo_history.is_open()){
+
+        std::cout << "Error, couldn't open\n";
+        exit(1);
+
+    }
+
 
     thermo_record.close();
     trajectory_record.close();
