@@ -5,6 +5,8 @@ import preset_MATPLOTLIB
 
 offset = 11 
 
+# you need to consider that this script is only valid for my configuration of N because im dividing by it. Also 
+#   im considering my number of steps multiplying by 50. 
 
 energy = np.loadtxt("thermo_record.txt", ndmin=1)
 steps = np.arange(len(energy))

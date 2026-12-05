@@ -101,7 +101,7 @@ int main(){
     for (auto item : sq_roughness_tracker){r += item;}
     r = r/sq_roughness_tracker.size();    
 
-    thermo_history << T_kelvin << " " << mean_e << " " << (mean_e_sq - mean_e*mean_e)/(k_B*T_kelvin*T_kelvin) << " " << r << "\n";
+    thermo_history << T_kelvin << " " << mean_e << " " << J_eV * J_eV * (mean_e_sq - mean_e*mean_e)/(k_B*T_kelvin*T_kelvin) << " " << r << "\n";
 
     thermo_history.close();
 }
