@@ -24,7 +24,7 @@ ax.plot(
 
 ax.set_title(r"Energy Stabilization for $N = 2500$ and $T = 300 \mathrm{K}$", fontsize=18, fontweight="bold", color="#333333")
 ax.set_xlabel("Step", fontsize=15, color="#444444")
-ax.set_ylabel("Energy DENSITY $E^* / N$ (eV)", fontsize=15, color="#444444")
+ax.set_ylabel("Energy DENSITY $E^* / N$", fontsize=15, color="#444444")
 
 ax.legend(frameon=True, facecolor="white", edgecolor="#E0E0E0", fontsize = 15)
 ax.grid(True, linestyle="--", alpha=0.5, color="#CCCCCC")
