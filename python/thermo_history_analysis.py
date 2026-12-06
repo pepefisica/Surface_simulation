@@ -51,7 +51,7 @@ def plot_heat_capacity(filename="THERMO_HISTORY.txt", offset=12):
 
     data = data[np.argsort(data[:, 0])]
     T = data[:, 0]
-    Cv = 0.0001 * data[:, 2] / 2500 #we divide by N 
+    Cv = data[:, 2] / 2500 #we divide by N 
 
     fig, ax = plt.subplots(figsize=(10, 5), facecolor="#FDFDFD")
     ax.set_facecolor("#FAF9F6")
@@ -83,7 +83,7 @@ def plot_roughness(filename="THERMO_HISTORY.txt", offset=13):
     with open(filename) as file:
         data = np.loadtxt(
             (line for line in file
-             if line.strip() and not line.lstrip().startswith("T")),
+            if line.strip() and not line.lstrip().startswith("T")),
             ndmin=2,
         )
 

@@ -22,7 +22,7 @@ public:
     double sq_roughness_of_microstate() const;
         // outputs MICROSTATE's roughness
 
-    void transfer(const double bath_temperature, int i, int j); // RIGHT NOW IT IS NOT FORMALLY BEHAVING AS BOLTZMAN LAW SAYS WHEN A CERTAIN COLUMN REACHES 0. THIS IS WHY I HAVE TO ADD SOME THINGS... I DIDN'T NOTICE BEFORE. BASICALLY IT CONSISTS IN SWITCHING DONOR AND RECIEVER BY THROWING A COIN (50%), THEN WE ADD THE SIMETRY THAT WE NEED.
+    void transfer(const double bath_temperature, int i, int j); 
         // Performs a random transfer of a block to one of the four neighbours (1/4 for each neighbour
         //       and metropolis rule for giving or not giving min(1, e^{\Delta E^* / T^*}) ). 
         //      (it uses the probability given by the bath_temperature canonical eq.) -> O(1)
