@@ -57,7 +57,7 @@ python3 ../python/thermo_history_analysis.py
 
 The first script plots the energy history of the latest run. The second plots mean energy, heat capacity, and roughness against temperature using the accumulated runs. Close each plot window to advance to the next plot.
 
-The scripts currently assume a lattice of `50 × 50` columns. The stabilization script also assumes a snapshot interval of `50` and labels the temperature as `300 K`. Adjust these hard-coded values for different simulation settings. Its reduced-energy axis is dimensionless; the current `eV` label should be removed.
+The scripts currently assume a lattice of `50 × 50` columns. The stabilization script also assumes a snapshot interval of `50` and labels the temperature as `300 K`. Adjust these hard-coded values for different simulation settings.
 
 ## Limitations
 
